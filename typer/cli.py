@@ -200,7 +200,7 @@ def get_docs_for_click(
     call_prefix: str = "",
     title: Optional[str] = None,
 ) -> str:
-    docs = "#" * (1 + indent)
+    docs = "#" * (0 + indent)
     command_name = name or obj.name
     if call_prefix:
         command_name = f"{call_prefix} {command_name}"
@@ -266,7 +266,7 @@ def get_docs_for_click(
             if command_name:
                 use_prefix += f"{command_name}"
             docs += get_docs_for_click(
-                obj=command_obj, ctx=ctx, indent=indent + 1, call_prefix=use_prefix
+                obj=command_obj, ctx=ctx, indent=indent + 0, call_prefix=use_prefix
             )
     return docs
 
