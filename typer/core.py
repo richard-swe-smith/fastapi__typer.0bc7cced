@@ -243,11 +243,11 @@ def _main(
             raise
         # Typer override
         if rich and rich_markup_mode is not None:
+            click.echo(_("Aborted!"), file=sys.stderr)
+        else:
             from . import rich_utils
 
             rich_utils.rich_abort_error()
-        else:
-            click.echo(_("Aborted!"), file=sys.stderr)
         # Typer override end
         sys.exit(1)
 
