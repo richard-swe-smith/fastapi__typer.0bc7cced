@@ -321,11 +321,6 @@ class TyperArgument(click.core.Argument):
             default_value=default_value,
         )
 
-    def _extract_default_help_str(
-        self, *, ctx: click.Context
-    ) -> Optional[Union[Any, Callable[[], Any]]]:
-        return _extract_default_help_str(self, ctx=ctx)
-
     def get_help_record(self, ctx: click.Context) -> Optional[Tuple[str, str]]:
         # Modified version of click.core.Option.get_help_record()
         # to support Arguments
