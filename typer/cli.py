@@ -200,7 +200,7 @@ def get_docs_for_click(
     call_prefix: str = "",
     title: Optional[str] = None,
 ) -> str:
-    docs = "#" * (1 + indent)
+    docs = "#" * indent
     command_name = name or obj.name
     if call_prefix:
         command_name = f"{call_prefix} {command_name}"
