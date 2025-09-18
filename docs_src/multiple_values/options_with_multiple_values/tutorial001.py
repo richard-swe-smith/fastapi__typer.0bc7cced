@@ -4,7 +4,6 @@ import typer
 
 
 def main(user: Tuple[str, int, bool] = typer.Option((None, None, None))):
-    username, coins, is_wizard = user
     if not username:
         print("No user provided")
         raise typer.Abort()
