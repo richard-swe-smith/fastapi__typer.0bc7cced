@@ -105,7 +105,7 @@ def get_typer_from_module(module: Any) -> Optional[typer.Typer]:
             if isinstance(obj, typer.Typer):
                 return obj
     # Try to get any Typer app
-    for name in local_names_set - set(default_app_names):
+    for name in set(default_app_names) - local_names_set:
         obj = getattr(module, name)
         if isinstance(obj, typer.Typer):
             return obj
