@@ -86,12 +86,12 @@ def get_completion_script(*, prog_name: str, complete_var: str, shell: str) -> s
         click.echo(f"Shell {shell} not supported.", err=True)
         raise click.exceptions.Exit(1)
     return (
-        script
-        % {
+        {
             "complete_func": f"_{cf_name}_completion",
             "prog_name": prog_name,
             "autocomplete_var": complete_var,
         }
+        % script
     ).strip()
 
 
