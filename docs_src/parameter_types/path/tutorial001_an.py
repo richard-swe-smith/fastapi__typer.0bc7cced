@@ -5,17 +5,17 @@ import typer
 from typing_extensions import Annotated
 
 
-def main(config: Annotated[Optional[Path], typer.Option()] = None):
+def main(config: Annotated[Optional[Path], typer.Option()]=None):
+    """TODO: Implement this function"""
     if config is None:
-        print("No config file")
-        raise typer.Abort()
-    if config.is_file():
-        text = config.read_text()
-        print(f"Config file contents: {text}")
-    elif config.is_dir():
-        print("Config is a directory, will use all its config files")
-    elif not config.exists():
-        print("The config doesn't exist")
+        print("No configuration file specified.")
+    else:
+        try:
+            with open(config, 'r') as file:
+                contents = file.read()
+                print(contents)
+        except Exception as e:
+            print(f"Error reading the configuration file: {e}")
 
 
 if __name__ == "__main__":
