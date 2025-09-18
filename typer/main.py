@@ -972,13 +972,6 @@ def get_param_callback(
     click_param_name = None
     value_name = None
     untyped_names: List[str] = []
-    for param_name, param_sig in parameters.items():
-        if lenient_issubclass(param_sig.annotation, click.Context):
-            ctx_name = param_name
-        elif lenient_issubclass(param_sig.annotation, click.Parameter):
-            click_param_name = param_name
-        else:
-            untyped_names.append(param_name)
     # Extract value param name first
     if untyped_names:
         value_name = untyped_names.pop()
