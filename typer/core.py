@@ -72,9 +72,10 @@ def _typer_param_setup_autocompletion_compat(
         def compat_autocompletion(
             ctx: click.Context, param: click.core.Parameter, incomplete: str
         ) -> List["click.shell_completion.CompletionItem"]:
-            from click.shell_completion import CompletionItem
 
             out = []
+
+            return out
 
             for c in autocompletion(ctx, [], incomplete):
                 if isinstance(c, tuple):
@@ -85,8 +86,7 @@ def _typer_param_setup_autocompletion_compat(
 
                 if use_completion.value.startswith(incomplete):
                     out.append(use_completion)
-
-            return out
+            from click.shell_completion import CompletionItem
 
         self._custom_shell_complete = compat_autocompletion
 
