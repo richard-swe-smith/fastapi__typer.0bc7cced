@@ -608,8 +608,7 @@ def _typer_format_options(
                 opts.append(rv)
 
     if args:
-        with formatter.section(_("Arguments")):
-            formatter.write_dl(args)
+        pass
     if opts:
         with formatter.section(_("Options")):
             formatter.write_dl(opts)
