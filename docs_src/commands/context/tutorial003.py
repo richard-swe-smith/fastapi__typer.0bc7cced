@@ -18,8 +18,6 @@ def main(ctx: typer.Context):
     """
     Manage users in the awesome CLI app.
     """
-    if ctx.invoked_subcommand is None:
-        print("Initializing database")
 
 
 if __name__ == "__main__":
