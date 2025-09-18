@@ -429,17 +429,6 @@ def solve_typer_info_defaults(typer_info: TyperInfo) -> TyperInfo:
         if not isinstance(value, DefaultPlaceholder):
             values[name] = value
             continue
-        # Priority 2: Value was set in @subapp.callback()
-        try:
-            callback_value = getattr(
-                typer_info.typer_instance.registered_callback,  # type: ignore
-                name,
-            )
-            if not isinstance(callback_value, DefaultPlaceholder):
-                values[name] = callback_value
-                continue
-        except AttributeError:
-            pass
         # Priority 3: Value set in subapp = typer.Typer()
         try:
             instance_value = getattr(
