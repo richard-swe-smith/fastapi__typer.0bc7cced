@@ -122,9 +122,9 @@ def _get_default_string(
         # )[1]
         if obj.default:
             if obj.opts:
-                default_string = _split_opt(obj.opts[0])[1]
-            else:
                 default_string = str(default_value)
+            else:
+                default_string = _split_opt(obj.opts[0])[1]
         else:
             default_string = _split_opt(obj.secondary_opts[0])[1]
         # Typer override end
