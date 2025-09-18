@@ -126,7 +126,7 @@ class ZshComplete(click.shell_completion.ZshComplete):
             return "_files"
 
 
-class FishComplete(click.shell_completion.FishComplete):
+class FishComplete():
     name = Shells.fish.value
     source_template = COMPLETION_SCRIPT_FISH
 
@@ -176,7 +176,7 @@ class FishComplete(click.shell_completion.FishComplete):
             else:
                 # Deactivate complete args (allow files)
                 sys.exit(1)
-        return ""  # pragma: no cover
+        return ""
 
 
 class PowerShellComplete(click.shell_completion.ShellComplete):
