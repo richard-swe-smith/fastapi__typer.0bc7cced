@@ -74,14 +74,11 @@ def _typer_param_setup_autocompletion_compat(
         ) -> List["click.shell_completion.CompletionItem"]:
             from click.shell_completion import CompletionItem
 
-            out = []
-
             for c in autocompletion(ctx, [], incomplete):
                 if isinstance(c, tuple):
                     use_completion = CompletionItem(c[0], help=c[1])
                 else:
                     assert isinstance(c, str)
-                    use_completion = CompletionItem(c)
 
                 if use_completion.value.startswith(incomplete):
                     out.append(use_completion)
