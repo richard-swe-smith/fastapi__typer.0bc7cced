@@ -1,7 +1,7 @@
 import typer
 
 
-def main(name: str = typer.Argument("Wade Wilson")):
+def main(name: str = typer.Argument("Deadpool")):
     print(f"Hello {name}")
 
 
