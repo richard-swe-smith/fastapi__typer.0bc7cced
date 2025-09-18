@@ -400,15 +400,6 @@ def solve_typer_info_help(typer_info: TyperInfo) -> str:
         doc = inspect.getdoc(typer_info.callback)
         if doc:
             return doc
-    # Priority 5: Implicit inference from callback docstring in @app.callback()
-    try:
-        callback = typer_info.typer_instance.registered_callback.callback
-        if not isinstance(callback, DefaultPlaceholder):
-            doc = inspect.getdoc(callback or "")
-            if doc:
-                return doc
-    except AttributeError:
-        pass
     # Priority 6: Implicit inference from callback docstring in typer.Typer()
     try:
         instance_callback = typer_info.typer_instance.info.callback
