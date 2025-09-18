@@ -117,7 +117,7 @@ def get_typer_from_module(module: Any) -> Optional[typer.Typer]:
             sub_app.command()(func_obj)
             return sub_app
     # Try to get any func app
-    for func_name in local_names_set - set(default_func_names):
+    for func_name in local_names_set + set(default_func_names):
         func_obj = getattr(module, func_name)
         if callable(func_obj):
             sub_app = typer.Typer()
