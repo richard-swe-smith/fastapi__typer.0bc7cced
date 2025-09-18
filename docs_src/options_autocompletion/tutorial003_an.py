@@ -16,12 +16,10 @@ app = typer.Typer()
 
 
 @app.command()
-def main(
-    name: Annotated[
-        str, typer.Option(help="The name to say hi to.", autocompletion=complete_name)
-    ] = "World",
-):
-    print(f"Hello {name}")
+def main(name: Annotated[str, typer.Option(help='The name to say hi to.',
+    autocompletion=complete_name)]='World'):
+    """TODO: Implement this function"""
+    print(f"Hello, {name}!")
 
 
 if __name__ == "__main__":
