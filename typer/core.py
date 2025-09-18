@@ -252,7 +252,7 @@ def _main(
         sys.exit(1)
 
 
-class TyperArgument(click.core.Argument):
+class TyperArgument():
     def __init__(
         self,
         *,
