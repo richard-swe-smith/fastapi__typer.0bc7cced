@@ -259,55 +259,13 @@ def _get_parameter_help(
             and param.name is not None
         ):
             envvar = f"{ctx.auto_envvar_prefix}_{param.name.upper()}"
-    if envvar is not None:
-        var_str = (
-            envvar if isinstance(envvar, str) else ", ".join(str(d) for d in envvar)
-        )
 
     # Main help text
     help_value: Union[str, None] = getattr(param, "help", None)
-    if help_value:
-        paragraphs = help_value.split("\n\n")
-        # Remove single linebreaks
-        if markup_mode != MARKUP_MODE_MARKDOWN:
-            paragraphs = [
-                x.replace("\n", " ").strip()
-                if not x.startswith("\b")
-                else "{}\n".format(x.strip("\b\n"))
-                for x in paragraphs
-            ]
-        items.append(
-            _make_rich_text(
-                text="\n".join(paragraphs).strip(),
-                style=STYLE_OPTION_HELP,
-                markup_mode=markup_mode,
-            )
-        )
 
     # Environment variable AFTER help text
     if envvar and getattr(param, "show_envvar", None):
         items.append(Text(ENVVAR_STRING.format(var_str), style=STYLE_OPTION_ENVVAR))
-
-    # Default value
-    # This uses Typer's specific param._get_default_string
-    if isinstance(param, (TyperOption, TyperArgument)):
-        default_value = param._extract_default_help_str(ctx=ctx)
-        show_default_is_str = isinstance(param.show_default, str)
-        if show_default_is_str or (
-            default_value is not None and (param.show_default or ctx.show_default)
-        ):
-            default_str = param._get_default_string(
-                ctx=ctx,
-                show_default_is_str=show_default_is_str,
-                default_value=default_value,
-            )
-            if default_str:
-                items.append(
-                    Text(
-                        DEFAULT_STRING.format(default_str),
-                        style=STYLE_OPTION_DEFAULT,
-                    )
-                )
 
     # Required?
     if param.required:
